@@ -48,6 +48,14 @@ h1 {
   font-size: 64px;
   font-weight: 800;
   letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.title-icon {
+  height: 72px;
+  width: 72px;
 }
 
 .lead {
@@ -209,6 +217,10 @@ h1 {
 @media (max-width: 600px) {
   h1 {
     font-size: 44px;
+  }
+  .title-icon {
+    height: 50px;
+    width: 50px;
   }
   .lead {
     font-size: 20px;

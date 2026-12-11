@@ -156,6 +156,9 @@ function webapp_entry(l, pkg){
 }
 
 // Components
+// the icon of the WHOIS card of lif-start, at a fixed commit
+const whois_icon = '/.lif/git/github.com/kemalgoksu/whois-lookup'
+  +'@ee99a47821f21e937f32374e4867189da1d114de/icons/icon-128.png';
 const github_icon = '/.lif/git/github.com/primer/octicons/icons'
   +'/mark-github-24.svg';
 
@@ -427,7 +430,7 @@ const App = ()=>{
       <a className="github-link" href="https://github.com/lif-zone/lif-whois">
         <img src={github_icon} />
       </a>
-      <h1>WHOIS</h1>
+      <h1><img className="title-icon" src={whois_icon} />WHOIS</h1>
       <p className="lead">Find who holds a LIF domain name, or get it.</p>
       <form className="search" onSubmit={on_submit}>
         <input className="search-name" value={input} autoFocus
