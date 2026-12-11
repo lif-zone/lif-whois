@@ -213,7 +213,7 @@ function Tx_rows({kv, ending}){
         <span>
           {new Date(st.block_time*1000).toLocaleString()} {' - block '}
           <Ext href={explorer+'/block/'+st.block_hash}>
-            {st.block_height}</Ext>
+            #{st.block_height}</Ext>
         </span>}
     </Row>
     <Row title="Owner">
