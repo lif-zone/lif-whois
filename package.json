@@ -1,0 +1,20 @@
+{
+  "name": "lif-whois",
+  "version": "2026.12.11",
+  "description": "Whois for LIF domain names",
+  "author": {
+    "name": "Jungo Publishing Labs"
+  },
+  "license": "JPL DNA JEM",
+  "type": "module",
+  "lif": {
+    "webapp": "./main.jsx"
+  },
+  "files": [
+    "main.jsx",
+    "style.css"
+  ],
+  "scripts": {
+    "serve": "npx lif-kernel serve -p 1809"
+  }
+}
