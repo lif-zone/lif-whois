@@ -89,11 +89,22 @@ h1 {
   outline: 3px solid #9ad7d3;
 }
 
+/* the arrow of the dropdown is drawn here, to grow with the box */
 .search-ending {
-  padding: 0 16px;
-  background: #fff;
+  padding: 0 58px 0 18px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 28px 28px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.search-ending:hover {
+  background-color: #eee;
 }
 
 .search-btn {
@@ -228,6 +239,11 @@ h1 {
   .search-name, .search-ending, .search-btn {
     height: 60px;
     font-size: 22px;
+  }
+  .search-ending {
+    padding: 0 44px 0 14px;
+    background-position: right 12px center;
+    background-size: 22px 22px;
   }
   .search-btn {
     flex: 1 1 100%;
