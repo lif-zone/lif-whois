@@ -1,6 +1,6 @@
-# LIF Whois
+# LIF WHOIS
 
-Whois for LIF domain names: [whois.pub.site](https://whois.pub.site)
+WHOIS for LIF domain names: [whois.pub.site](https://whois.pub.site)
 
 Type a name (`my-name`, or `my-name.pub.site`) and see whether it is
 available or registered. For a registered name it shows:

@@ -1,7 +1,7 @@
 {
   "name": "lif-whois",
   "version": "2026.12.11",
-  "description": "Whois for LIF domain names",
+  "description": "WHOIS for LIF domain names",
   "author": {
     "name": "Jungo Publishing Labs"
   },

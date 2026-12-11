@@ -1,4 +1,4 @@
-// LICENSE_CODE JPL whois: who holds a LIF domain name
+// LICENSE_CODE JPL WHOIS: who holds a LIF domain name
 import React, {useState, useEffect} from 'react';
 import ReactDOM from 'react-dom/client';
 import {lif_domain_parse, html_elm_frag_append, qs_append, qs_enc,
@@ -427,7 +427,7 @@ const App = ()=>{
       <a className="github-link" href="https://github.com/lif-zone/lif-whois">
         <img src={github_icon} />
       </a>
-      <h1>Whois</h1>
+      <h1>WHOIS</h1>
       <p className="lead">Find who holds a LIF domain name, or get it.</p>
       <form className="search" onSubmit={on_submit}>
         <input className="search-name" value={input} autoFocus
@@ -450,7 +450,7 @@ function main(){
     <meta name=viewport content='width=device-width, initial-scale=1' />
     <link rel=stylesheet href="${import.meta.resolve('./style.css')}" />
   `);
-  document.title = 'Whois - LIF domain names';
+  document.title = 'WHOIS - LIF domain names';
   let _root = document.body.appendChild(document.createElement('div'));
   let root = ReactDOM.createRoot(_root);
   root.render(<App />);
