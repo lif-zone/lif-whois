@@ -17,4 +17,4 @@ A search is kept in the URL: `https://whois.pub.site/?q=my-name.pub.site`
 
     npm run serve
 
-Then open http://whois.localhost:1809
+Then open http://whois.localhost:3000
