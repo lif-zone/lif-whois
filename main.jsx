@@ -48,13 +48,16 @@ function site_url(sub, ending){
   return 'https://'+sub+'.'+ending;
 }
 
-// ?q= of the page
+// ?q= of the page, or else its path: /my-name or /my-name.pub.site
 function url_q_get(){
-  return new URLSearchParams(location.search).get('q')||'';
+  return new URLSearchParams(location.search).get('q')
+    ||location.pathname.slice(1);
 }
-// changes ?q= without loading the page
+// changes ?q= without loading the page. The path is dropped: the name is
+// in ?q= from now on
 function url_q_set(q){
   let u = new URL(location.href);
+  u.pathname = '/';
   if (q)
     u.searchParams.set('q', q);
   else
