@@ -1,27 +1,16 @@
 // LICENSE_CODE JPL WHOIS: who holds a LIF domain name
 import React, {useState, useEffect} from 'react';
 import ReactDOM from 'react-dom/client';
-import {lif_domain_parse, html_elm_frag_append, qs_append, qs_enc,
+import {lif_url_parse, lif_roots, html_elm_frag_append, qs_append, qs_enc,
 } from 'lif-kernel/util';
 import {npm_to_lfile, lfile_parse} from 'lif-kernel/lpm';
 
 // Domains
 // The known endings of LIF domains. A name is the same name under all of
 // them: the ending only decides how the name is shown and linked.
-// The list is the one of lif-kernel/web/hosts.js.
-const DOMAINS = ['pub.site', 'bright.life', 'lif.site', 'lifcoin.org',
-  'lifcoin.com', 'lif-coin.com', 'lifnet.com', 'lifnet.net', 'lifnet.io',
-  'lif.net', 'lifsite.com', 'site.center', 'zon.life', 'fartyfart.com'];
-
-// the ending of the site we run on: whois.pub.site -> pub.site
-function root_cur_get(){
-  let h = location.hostname;
-  if (/^[0-9.]+$/.test(h) || h.includes(':'))
-    return DOMAINS[0]; // an IP address
-  return lif_domain_parse(h).root;
-}
-const root_cur = root_cur_get();
-const endings = DOMAINS.includes(root_cur) ? DOMAINS : [root_cur, ...DOMAINS];
+const root_cur = lif_url_parse('whois').root;
+const endings = lif_roots.includes(root_cur) ? lif_roots :
+  [root_cur, ...lif_roots];
 const ending_known = e=>!!e && endings.includes(e);
 // what the name registry accepts
 const name_valid = name=>/^[a-z0-9_-]+$/.test(name);
@@ -36,15 +25,14 @@ function query_parse(s){
   s = s.replace(/^\.+/, '').replace(/\.+$/, '');
   let i = s.indexOf('.');
   let label = i<0 ? s : s.slice(0, i);
-  return {name: label.split('--')[0], ending: i<0 ? '' : s.slice(i+1)};
+  let u = name_valid(label) && lif_url_parse(label+'.lif');
+  return {name: u ? u.name : label, ending: i<0 ? '' : s.slice(i+1)};
 }
 
 // URL of <sub>.<ending>: on our own ending keep the protocol and the port
 function site_url(sub, ending){
-  if (ending==root_cur){
-    return location.protocol+'//'+sub+'.'+ending
-      +(location.port ? ':'+location.port : '');
-  }
+  if (ending==root_cur)
+    return lif_url_parse(sub+'.lif')?.origin;
   return 'https://'+sub+'.'+ending;
 }
 
