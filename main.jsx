@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client';
 import {lif_url_parse, lif_roots, html_elm_frag_append, qs_append, qs_enc,
 } from 'lif-kernel/util';
 import {npm_to_lfile, lfile_parse} from 'lif-kernel/lpm';
+import style from './style.css' with {type: 'css'};
 
 // Domains
 // The known endings of LIF domains. A name is the same name under all of
@@ -440,9 +441,9 @@ const App = ()=>{
 };
 
 function main(){
+  document.adoptedStyleSheets.push(style);
   html_elm_frag_append(document.head, `
     <meta name=viewport content='width=device-width, initial-scale=1' />
-    <link rel=stylesheet href="${import.meta.resolve('./style.css')}" />
   `);
   document.title = 'WHOIS - LIF domain names';
   let _root = document.body.appendChild(document.createElement('div'));
